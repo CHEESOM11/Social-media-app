@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Feed - Manny's Social Hub</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Manny's Social Hub</h1>
+            <nav>
+                <a href="/"><i class="fas fa-home"></i> Home</a>
+                <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+                <button id="logoutBtn" class="btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="post-creator">
+            <form id="postForm" class="form-card">
+                <h3>Share an update</h3>
+                <textarea id="content" placeholder="What's on your mind?" required></textarea>
+                <div class="form-footer">
+                    <button type="submit" class="btn">Post Update</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="feed">
+            <h2>Recent Posts</h2>
+            <div id="posts">
+                <% if (posts.length > 0) { %>
+                    <% posts.forEach(post => { %>
+                        <article class="post-card">
+                            <div class="post-header">
+                                <div class="avatar-placeholder"><%= post.author.username[0].toUpperCase() %></div>
+                                <div class="post-meta">
+                                    <span class="author">@<%= post.author.username %></span>
+                                    <span class="timestamp"><%= new Date(post.timestamp).toLocaleDateString() %></span>
+                                </div>
+                            </div>
+                            
+                            <div class="post-body">
+                                <p><%= post.content %></p>
+                            </div>
+
+                            <div class="post-actions">
+                                <button class="action-btn"><i class="far fa-heart"></i> Like</button>
+                                <button class="action-btn"><i class="far fa-comment"></i> Comment</button>
+                            </div>
+                        </article>
+                    <% }); %>
+                <% } else { %>
+                    <div class="empty-state">
+                        <i class="fas fa-ghost"></i>
+                        <p>Your feed is empty. Be the first to post!</p>
+                    </div>
+                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Manny's Social Hub</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

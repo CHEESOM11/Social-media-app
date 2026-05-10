@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Manny's Social Hub</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Manny's Social Hub</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/feed">Feed</a>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+    <main>
+        <section class="profile">
+            <h2><%= user.username %>'s Profile</h2>
+            <div id="userPosts">
+                <% userPosts.forEach(post => { %>
+                    <div class="post">
+                        <div class="content"><%= post.content %></div>
+                        <div class="timestamp"><%= new Date(post.timestamp).toLocaleString() %></div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Manny's Social Hub</p>
+    </footer>
+    <script src="/script.js"></script>
+</body>
+</html>
